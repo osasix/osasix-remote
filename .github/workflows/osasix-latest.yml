@@ -1,6 +1,6 @@
 # Osasix Remote - compila la ULTIMA version oficial de RustDesk (Windows x64) con la marca de Osasix.
 #
-# Se lanza a mano: Actions -> "Osasix Remote - Ultima version (Windows)" -> Run workflow.
+# Se ejecuta cada lunes, y a mano: Actions -> "Osasix Remote - Ultima version (Windows)" -> Run workflow.
 #  1. Consulta la ultima version publicada en rustdesk/rustdesk.
 #  2. Si ya tiene release en este repositorio, termina sin compilar (salvo "force").
 #  3. Si no, descarga ese codigo, aplica .github/branding/apply-branding.ps1 y compila.
@@ -9,6 +9,8 @@
 name: Osasix Remote - Ultima version (Windows)
 
 on:
+  schedule:
+    - cron: "0 5 * * 1" # lunes 05:00 UTC
   workflow_dispatch:
     inputs:
       force:
